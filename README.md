@@ -1,5 +1,72 @@
 # Meshy Model Downloader
 
+Download Meshy.ai models as **GLB** or **OBJ + MTL + Textures (ZIP)** via Tampermonkey.
+
+Script: `script.js`
+
+## Requirements
+
+- Chrome / Edge / Firefox
+- Meshy.ai account + open a 3D model detail / preview page (the 3D viewer must load)
+
+## Install Tampermonkey
+
+1. Install the **Tampermonkey** extension:
+   - Chrome: `chrome.google.com/webstore` → search `Tampermonkey`
+   - Edge: `microsoftedge.microsoft.com/addons` → search `Tampermonkey`
+   - Firefox: `addons.mozilla.org` → search `Tampermonkey`
+2. Pin the Tampermonkey icon to the toolbar.
+
+## Install script.js
+
+1. Click the **Tampermonkey** icon → **Create a new script...**
+2. Delete the default template content.
+3. Open `script.js` from this repo, copy everything (Ctrl+A → Ctrl+C).
+4. Paste into the Tampermonkey editor (Ctrl+V).
+5. Press **Ctrl+S** to save. Make sure the script is **Enabled / ON**.
+6. Keep this header intact (already included in `script.js`):
+   ```js
+   // @match https://*.meshy.ai/*
+   // @run-at document-start
+   // @grant none
+   ```
+
+> Alternative: Tampermonkey Dashboard → **Utilities** tab → **Import from file** → select `script.js`.
+
+## Usage
+
+1. Go to `https://www.meshy.ai` → open one of your model results / 3D preview pages.
+2. Wait for the 3D viewer (canvas) to appear. The script runs automatically at `document-start`.
+3. Wait for the bottom-right button to change:
+   - `⏳ Waiting for model...` = not captured yet, rotate / zoom the model so it loads.
+   - `⬇ Download GLB` (green) = ready.
+4. Click:
+   - **Download GLB** → downloads `.glb` directly
+   - **Other Formats ▼ → OBJ + Textures** → downloads `.zip` containing `.obj + .mtl + textures`
+5. The filename follows the model title (`h1` on the page) automatically.
+
+## Troubleshooting
+
+1. Tampermonkey must be ON for the `meshy.ai` domain (icon not red / disabled).
+2. Hard-refresh with **Ctrl+F5** after installing the script.
+3. Open DevTools (F12 → Console), filter `[Meshy:]`. You should see:
+   - `[Meshy:INIT]`
+   - `[Meshy:CAPTURED] ✅ GLB ready`
+4. Button not showing: make sure a `<canvas>` exists (3D viewer rendered), wait ~2 seconds.
+5. OBJ conversion fails: GLB not captured yet (`No model captured yet`) → rotate the model and retry.
+
+## Update Script
+
+1. Tampermonkey Dashboard → click **Meshy Model Downloader** → **Edit**.
+2. Replace everything with the new `script.js` → **Ctrl+S** → refresh the Meshy page.
+
+---
+This script only intercepts GLBs already loaded by your own browser. Do not use it to steal other people's unlicensed models.
+
+---
+
+# Meshy Model Downloader (ID)
+
 Download model Meshy.ai sebagai **GLB** atau **OBJ + MTL + Texture (ZIP)** via Tampermonkey.
 
 Script: `script.js`
